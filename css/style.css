@@ -131,48 +131,56 @@ nav ul li{display:block}
 .alp-bottom{border-top:1px solid rgba(247,244,234,.18);text-align:center;padding:20px 5%;font-weight:600}
 
 /* ============ الهاتف ============ */
+
 @media (max-width:767px){
   nav .container{
-    display:flex;
-    flex-wrap:wrap;
-    align-items:center;
-    justify-content:space-between;
-    padding:10px!important;
-  }
-  nav .container.menu-open{align-items:flex-start}
-  .navbar-brand{flex-shrink:0}
-  .tite p{white-space:nowrap;font-size:15px}
-  .navbar-toggler{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    margin:0 4px;
+    display:flex !important;
+    flex-wrap:wrap !important;
+    align-items:center !important;
+    justify-content:center !important;
+    gap:10px;
+    padding:10px !important;
   }
 
-  nav .navbar-collapse,
-  nav ul{
-    display:none!important;
-    flex-direction:column!important;
+  .navbar-brand{
+    width:100%;
+    justify-content:center !important;
+    display:flex !important;
+    align-items:center !important;
+  }
+
+  .logo{
+    width:56px !important;
+    flex-shrink:0;
+  }
+
+  .tite p{
+    font-size:15px !important;
+    line-height:1.3;
+    white-space:nowrap;
+  }
+
+  .navbar-toggler{
+    display:inline-flex !important;
+    align-items:center;
+    justify-content:center;
+    margin:0 auto !important;
+  }
+
+  /* إبقاء القائمة مخفية حتى تُفتح */
+  nav .navbar-collapse:not(.open):not(.show),
+  nav ul:not(.open):not(.show){
+    display:none !important;
+  }
+
+  nav .navbar-collapse.open,
+  nav .navbar-collapse.show,
+  nav ul.open,
+  nav ul.show{
+    display:flex !important;
+    flex-direction:column !important;
     width:100%;
     text-align:center;
     margin-top:10px;
   }
-  nav .navbar-collapse.open,
-  nav ul.open{display:flex!important}
-  nav ul li{display:block!important;width:100%}
-  nav .nav-link{font-size:18px!important;padding:8px!important}
-
-  .main{padding:80px 0 50px!important}
-  .main h1{font-size:25px!important;margin-bottom:20px!important}
-  .main h3{font-size:16px!important}
-  .main-title::before,.main-title::after{width:28px}
-  .why .container img{display:none}
-
-  .scroll{transform:scale(.85);transform-origin:bottom right}
-  body{padding-bottom:70px}
-}
-@media (max-width:790px){
-  .alp-f-grid{grid-template-columns:1fr;gap:10px}
-  .alp-f-grid.container{padding-bottom:20px;text-align:center}
-  .alp-soc,.alp-contact p,.alp-links a{justify-content:center}
 }
