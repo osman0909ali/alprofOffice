@@ -1,36 +1,43 @@
-// const navbar = document.querySelector('nav');
-// window.addEventListener('scroll', () => {
-//     if ( window.scrollY ) {
-//         navbar.classList.add('hide-navbar');
-//     } else if (window.scrollY === 0) {
-//         navbar.classList.remove('hide-navbar');
-//     }
+const scrollBtn = document.querySelector(".scroll");
+if (scrollBtn) {
+  window.addEventListener("scroll", () => {
+    scrollBtn.classList.toggle("show", window.scrollY >= 150);
+  });
 
-//     lastScroll = currentScroll;
-// });
-let scrollBtn = document.querySelector(".scroll")
-window.onscroll = function(){
-    if (this.scrollY >= 150){
-        scrollBtn.classList.add("show")
-    }
-    else{
-        scrollBtn.classList.remove("show")
-
-    }
-}
-scrollBtn.onclick=function(){
+  scrollBtn.addEventListener("click", () => {
     window.scrollTo({
-        top: 0,
-        behavior: "smooth",
-    })
-} 
-let nav = document.querySelector("nav .container");
-let toggleBtn = document.querySelector(".navbar-toggler");
-let navLinks = document.querySelectorAll("nav ul li");
-toggleBtn.addEventListener("click", () => {
-    navLinks.forEach(link => {
-        link.style.display = link.style.display === "block" ? "none" : "block";
+      top: 0,
+      behavior: "smooth",
     });
-    nav.style.alignItems = nav.style.alignItems === "center" ? "start" : "center";
-});
-document.getElementById("current-year").textContent = new Date().getFullYear();
+  });
+}
+
+const navContainer = document.querySelector("nav .container");
+const toggleBtn = document.querySelector(".navbar-toggler");
+const navList = document.querySelector("nav ul");
+
+if (toggleBtn && navList) {
+  toggleBtn.addEventListener("click", () => {
+    const isOpen = navList.classList.toggle("open");
+    toggleBtn.setAttribute("aria-expanded", isOpen);
+    if (navContainer) {
+      navContainer.classList.toggle("menu-open", isOpen);
+    }
+  });
+
+  // إغلاق القائمة تلقائياً بعد الضغط على أي رابط في الهاتف
+  navList.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      navList.classList.remove("open");
+      toggleBtn.setAttribute("aria-expanded", "false");
+      if (navContainer) {
+        navContainer.classList.remove("menu-open");
+      }
+    });
+  });
+}
+
+const yearEl = document.getElementById("current-year");
+if (yearEl) {
+  yearEl.textContent = new Date().getFullYear();
+}
