@@ -5,34 +5,30 @@ if (scrollBtn) {
   });
 
   scrollBtn.addEventListener("click", () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   });
 }
 
 const navContainer = document.querySelector("nav .container");
 const toggleBtn = document.querySelector(".navbar-toggler");
 const navList = document.querySelector("nav ul");
+const navCollapse = document.querySelector("nav .navbar-collapse");
+const navMenuTarget = navCollapse || navList;
 
-if (toggleBtn && navList) {
-  toggleBtn.addEventListener("click", () => {
-    const isOpen = navList.classList.toggle("open");
-    toggleBtn.setAttribute("aria-expanded", isOpen);
-    if (navContainer) {
-      navContainer.classList.toggle("menu-open", isOpen);
-    }
+if (toggleBtn && navMenuTarget) {
+  toggleBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const isOpen = navMenuTarget.classList.toggle("open");
+    toggleBtn.setAttribute("aria-expanded", String(isOpen));
+    if (navContainer) navContainer.classList.toggle("menu-open", isOpen);
   });
 
-  // إغلاق القائمة تلقائياً بعد الضغط على أي رابط في الهاتف
-  navList.querySelectorAll("a").forEach((link) => {
+  navMenuTarget.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", () => {
-      navList.classList.remove("open");
+      navMenuTarget.classList.remove("open");
       toggleBtn.setAttribute("aria-expanded", "false");
-      if (navContainer) {
-        navContainer.classList.remove("menu-open");
-      }
+      if (navContainer) navContainer.classList.remove("menu-open");
     });
   });
 }
