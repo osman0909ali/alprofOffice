@@ -182,7 +182,6 @@ nav ul li{display:block}
   .main-title::before,.main-title::after{width:28px}
   .why .container img{display:none}
   .scroll{transform:scale(.85);transform-origin:bottom right}
-  body{padding-bottom:70px}
 }
 @media (max-width:790px){
   .alp-f-grid{grid-template-columns:1fr;gap:10px}
