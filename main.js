@@ -12,21 +12,19 @@ if (scrollBtn) {
 const navContainer = document.querySelector("nav .container");
 const toggleBtn = document.querySelector(".navbar-toggler");
 const navList = document.querySelector("nav ul");
-const navCollapse = document.querySelector("nav .navbar-collapse");
-const navMenuTarget = navCollapse || navList;
 
-if (toggleBtn && navMenuTarget) {
+if (toggleBtn && navList) {
   toggleBtn.addEventListener("click", (e) => {
     e.preventDefault();
     e.stopPropagation();
-    const isOpen = navMenuTarget.classList.toggle("open");
+    const isOpen = navList.classList.toggle("open");
     toggleBtn.setAttribute("aria-expanded", String(isOpen));
     if (navContainer) navContainer.classList.toggle("menu-open", isOpen);
   });
 
-  navMenuTarget.querySelectorAll("a").forEach((link) => {
+  navList.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", () => {
-      navMenuTarget.classList.remove("open");
+      navList.classList.remove("open");
       toggleBtn.setAttribute("aria-expanded", "false");
       if (navContainer) navContainer.classList.remove("menu-open");
     });
