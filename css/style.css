@@ -175,7 +175,7 @@ nav ul li{display:block}
   nav .nav-link{font-size:17px!important;padding:8px!important}
 
   .main{padding:145px 0 48px!important}
-  .main h1{font-size:27px!important;line-height:1.35!important;margin-bottom:14px!important}
+  .main h1{font-size:27px!important;line-height:1.35!important;margin-bottom:14px!important;margin-top: 14px !important;}
   .main h3{font-size:15px!important;line-height:1.65!important;margin-bottom:20px!important}
   .main .btn{display:inline-block;font-size:15px!important;padding:8px 16px!important;margin:4px!important}
 
