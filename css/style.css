@@ -25,7 +25,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--second-color);outli
 /* ============ شريط التنقل ============ */
 nav{top:0;left:0;right:0;width:100%;box-shadow:0 0 7px -2px #000}
 .navbar{top:0;z-index:1000!important;padding:6px 0;transition:transform .3s}
-.navbar-brand{display:flex;align-items:center}
+.navbar-brand{display:flex;align-items:center;gap: 10px;}
 .logo{width:70px!important;border-radius:20px}
 .tite{margin-top:5px!important}
 .tite p{margin:0 8px 0 0!important;font-size:18px;color:var(--first-color)}
@@ -37,7 +37,10 @@ nav ul li{display:block}
 .nav-link::after{content:"";position:absolute;bottom:0;right:0;width:0;height:2px;background:var(--second-color);transition:width .3s}
 .nav-link:hover::after{width:100%}
 .navbar-toggler{display:none}
-
+@media (max-width: 767px) {
+  #navbar .navbar-nav { display: none; width: 100%; }
+  #navbar .navbar-nav.open { display: flex; }
+}
 /* ============ الواجهة الرئيسية (واضحة + حركة هادئة) ============ */
 .main{
   position:relative;
@@ -143,13 +146,14 @@ nav ul li{display:block}
 
   .navbar-brand{
     display:flex!important;
-    align-items:center!important;
+  
     justify-content:center!important;
+    gap: 10px;
   }
 
   .logo{width:50px!important;border-radius:14px;flex-shrink:0}
   .tite{margin-top:0!important}
-  .tite p{white-space:nowrap;font-size:15px!important;line-height:1.25}
+  .tite p{white-space:nowrap;margin-left: 10px;font-size:15px!important;line-height:1.25}
 
   .navbar-toggler{
     display:inline-flex!important;
@@ -175,7 +179,7 @@ nav ul li{display:block}
   nav .nav-link{font-size:17px!important;padding:8px!important}
 
   .main{padding:145px 0 48px!important}
-  .main h1{font-size:27px!important;line-height:1.35!important;margin-bottom:14px!important;margin-top: 14px !important;}
+  .main h1{font-size:27px!important;line-height:1.35!important;margin-bottom: 14px !important;}
   .main h3{font-size:15px!important;line-height:1.65!important;margin-bottom:20px!important}
   .main .btn{display:inline-block;font-size:15px!important;padding:8px 16px!important;margin:4px!important}
 

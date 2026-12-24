@@ -12,25 +12,33 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
-<nav id="navbar" class="navbar bg-white position-fixed w-100">
+    
+<nav id="navbar" class="navbar bg-white position-fixed top-0 w-100">
   <div class="container d-flex justify-content-between align-items-center">
-      <div class="navbar-brand mb-0 fs-2 d-flex">
-          <img src="albrof.jpg" class="logo" alt="شعار مكتب البروف">
-          <div class="tite">
-            <p class="mb-0">مكتب البروف</p>
-            <p class="mb-0">للخدمات التعليمية</p>
-          </div>
+
+    <!-- 1. الشعار: يمين -->
+    <div class="navbar-brand m-0 fs-2 d-flex align-items-center gap-2">
+      <img src="albrof.jpg" class="logo" alt="شعار مكتب البروف">
+      <div class="tite">
+        <p class="mb-0">مكتب البروف</p>
+        <p class="mb-0">للخدمات التعليمية</p>
       </div>
-      <button class="navbar-toggler" type="button" aria-label="القائمة">
-          <span class="navbar-toggler-icon"></span>
+    </div>
+
+    <!-- 2. زر القائمة: يسار في الهاتف -->
+    <button class="navbar-toggler" type="button" aria-label="القائمة">
+      <span class="navbar-toggler-icon"></span>
     </button>
-      <ul class="navbar-nav gap-1 px-2 justify-content-center align-items-center">
-          <li class="nav-item"><a class="nav-link text-dark" href="#">الرئيسية</a></li>
-          <li class="nav-item"><a class="nav-link text-dark" href="#about">من نحن</a></li>
-          <li class="nav-item"><a class="nav-link text-dark" href="#services">خدماتنا</a></li>
-          <li class="nav-item"><a class="nav-link text-dark" href="#contact">تواصل معنا</a></li>
-      </ul>
+
+    <!-- 3. القائمة: تنزل تحت الشعار في الهاتف -->
+    <ul class="navbar-nav gap-1 px-2 justify-content-center align-items-center">
+      <li class="nav-item"><a class="nav-link text-dark" href="#">الرئيسية</a></li>
+      <li class="nav-item"><a class="nav-link text-dark" href="#about">من نحن</a></li>
+      <li class="nav-item"><a class="nav-link text-dark" href="#services">خدماتنا</a></li>
+      <li class="nav-item"><a class="nav-link text-dark" href="scholarship.html">المنح الدراسية</a></li>
+      <li class="nav-item"><a class="nav-link text-dark" href="#contact">تواصل معنا</a></li>
+    </ul>
+
   </div>
 </nav>
 
