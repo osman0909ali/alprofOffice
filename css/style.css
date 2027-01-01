@@ -24,7 +24,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--second-color);outli
 .bg-fourth{background-color:var(--fourth-color)}
 .text-second{color:var(--second-color)!important}
 .f-w{font-weight:bold!important}
-.container{padding:0 15px;margin:0 auto}
+.container{padding:0 30px;margin:0 auto}
 
 /* ============ شريط التنقل ============ */
 nav{top:0;left:0;right:0;width:100%;box-shadow:0 0 7px -2px #000}
