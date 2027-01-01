@@ -11,7 +11,8 @@
     <link rel="stylesheet" href="css/cairo.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body style="background-color: var(--fourth-color);
+">
     
 <nav id="navbar" class="navbar bg-white position-fixed top-0 w-100">
   <div class="container d-flex justify-content-between align-items-center">
@@ -32,20 +33,29 @@
 
     <!-- 3. القائمة: تنزل تحت الشعار في الهاتف -->
     <ul class="navbar-nav gap-1 px-2 justify-content-center align-items-center">
-      <li class="nav-item"><a class="nav-link text-dark" href="#">الرئيسية</a></li>
-      <li class="nav-item"><a class="nav-link text-dark" href="#about">من نحن</a></li>
-      <li class="nav-item"><a class="nav-link text-dark" href="#services">خدماتنا</a></li>
+      <li class="nav-item"><a class="nav-link text-dark" href="https://osman0909ali.github.io/alprofOffice/">الرئيسية</a></li>
+      <li class="nav-item"><a class="nav-link text-dark" href="https://osman0909ali.github.io/alprofOffice/#about">من نحن</a></li>
+      <li class="nav-item"><a class="nav-link text-dark" href="https://osman0909ali.github.io/alprofOffice/#services">خدماتنا</a></li>
       <li class="nav-item"><a class="nav-link text-dark" href="scholarship.html">المنح الدراسية</a></li>
-      <li class="nav-item"><a class="nav-link text-dark" href="#contact">تواصل معنا</a></li>
+      <li class="nav-item"><a class="nav-link text-dark" href="https://osman0909ali.github.io/alprofOffice/#contact">تواصل معنا</a></li>
     </ul>
 
   </div>
 </nav>
-
-<div class="scholar">
-    
+<header class="scholarship-hero text-center">
+  <h1 class="fw-bold">المنح الدراسية</h1>
+  <p class="mb-0">تصفح المنح المتاحة وشروط التقديم عليها</p>
+</header>
+<div class="scholarships" >
+    <div class="container">
+        <div class="cards-scholarships cards ">   
+        </div>
+    </div>
 </div>
-
+<div class="join container text-center">
+  <h3>انضم لقروبنا على الواتساب لتعرف اكثر عن المنح الدراسية </h3>
+  <a href="https://chat.whatsapp.com/CFS8lzFGuSa0SUAGwHpMFT?s=cl&p=a&iam=2" class="btn btn-success"> انضم<i class="fa-brands fa-whatsapp m-1"></i></a>
+</div>
 <footer class="contact alp-footer" dir="rtl" id="contact">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
@@ -62,9 +72,24 @@
         <a href="https://www.facebook.com/profile.php?id=61565590508469" class="fb" aria-label="فيسبوك" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>
         </a>
-        <a href="https://wa.me/249905743512" class="wt" aria-label="واتساب" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-        </a>
+        
+        <!-- Telegram -->
+<a href="https://t.me/albrofOffice" class="tg"
+   aria-label="تيليجرام" target="_blank" rel="noopener">
+    <i class="fa-brands fa-telegram"></i>
+</a>
+
+<!-- YouTube -->
+<a href="http://www.youtube.com/@%D9%85%D9%83%D8%AA%D8%A8-%D8%A7%D9%84%D8%A8%D8%B1%D9%88%D9%81"
+   class="yt" aria-label="يوتيوب" target="_blank" rel="noopener">
+    <i class="fa-brands fa-youtube"></i>
+</a>
+
+<!-- Instagram -->
+<a href="https://www.instagram.com/albrofoffice/"
+   class="ig" aria-label="إنستغرام" target="_blank" rel="noopener">
+    <i class="fa-brands fa-instagram"></i>
+</a>
       </div>
       <p class="alp-f-txt">خدمات تعليمية ومنح دراسية<br>تقديم واستشارات<br>بمتابعة وشفافية</p>
     </div>
@@ -82,8 +107,7 @@
     </div>
   </div>
 
-  <div class="alp-bottom">جميع الحقوق محفوظة © <span id="current-year"></span> مكتب البروف للخدمات التعليمية</div>
+  <div class="alp-bottom">جميع الحقوق محفوظة © <span id="current"></span> مكتب البروف للخدمات التعليمية</div>
 </footer>
-<script src="main.js"></script>
-</body>
+<script type="module" src="main.js"></script></body>
 </html>

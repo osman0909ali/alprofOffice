@@ -1,11 +1,13 @@
-/* ============ مكتب البروف — style.css ============ */
 :root{
   --first-color:#102A46;   /* الكحلي */
   --second-color:#167B70;  /* الأخضر الزمردي */
   --third-color:#102A46;
   --fourth-color:#F7F4EA;  /* العاجي */
 }
-*{box-sizing:border-box;margin:0;padding:0}
+a{
+  text-decoration: none;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
 html{scroll-behavior:smooth}
 html,body{overflow-x:hidden}
 [id]{scroll-margin-top:95px}
@@ -14,7 +16,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--second-color);outli
   *{transition:none!important;scroll-behavior:auto!important}
   .main,.main::before{animation:none!important}
 }
-
+.apply{
+  margin: 5px 0 5px 5px;
+}
 /* ألوان مساعدة */
 .bg-first{background-color:var(--first-color)}
 .bg-fourth{background-color:var(--fourth-color)}
@@ -40,6 +44,9 @@ nav ul li{display:block}
 @media (max-width: 767px) {
   #navbar .navbar-nav { display: none; width: 100%; }
   #navbar .navbar-nav.open { display: flex; }
+  .scholarships{
+    padding-top: 0 !important;
+  }
 }
 /* ============ الواجهة الرئيسية (واضحة + حركة هادئة) ============ */
 .main{
@@ -76,9 +83,15 @@ nav ul li{display:block}
 .main-title::before,.main-title::after{content:"";display:block;width:50px;height:3px;background:var(--second-color)}
 
 /* ============ البطاقات ============ */
-.card{position:relative}
+.card{position:relative;}
 .card:hover{transform:translateY(-5px);transition:.3s}
-.card p{padding:10px 0;margin-top:10px;font-size:19px;line-height:1.5}
+.card-.info{
+padding:10px 0;
+}
+.card p{font-size:19px;line-height:1.5}
+.fw-b{
+  font-weight: bold;
+}
 
 /* من نحن */
 .about{padding:50px 0}
@@ -99,9 +112,62 @@ nav ul li{display:block}
 .cards-services{display:grid;gap:30px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
 .service-card{display:flex;flex-direction:column;background:#fff;border-radius:10px;box-shadow:0 0 3px -2px #000}
 .service-card img{width:100%;height:200px;object-fit:cover;border-radius:10px 10px 0 0}
-.service-card .info{flex:1;padding:20px}
+.service-card .info{flex:1;}
 .service-card .info h5{font-size:22px!important;font-weight:bold!important}
 .service-card .btn{align-self:flex-start;margin:0 20px 20px}
+/* المنح */
+.scholarships {
+  padding: 50px 0;
+  background: var(--fourth-color);
+  direction: rtl;
+}
+
+.cards-scholarships {
+  display: grid;
+  gap: 20px;
+  align-items: start;      /* إذا كانت display: grid */
+  grid-template-columns: repeat(auto-fit, minmax(335px, 1fr));
+}
+
+.scholarship-card {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  background: #fff;
+  border: none;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.scholarship-card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 10px 10px 0 0;
+}
+.scholarship-card p{
+  padding: 0;
+  margin: 0 0 5px;
+}
+.scholarship-card .info {
+  flex: 1;
+  padding: 20px;
+}
+
+.scholarship-card .info .card-title {
+  font-size: 22px;
+  font-weight: bold;
+}
+.scholarship-card .info ul {
+   padding-right: 20px !important; 
+}
+.scholarship-card .btn {
+  align-self: flex-start;
+}
+.scholarship-card .info .arrow{
+  padding: 4px 8px;
+}
 
 /* ============ الفوتر ============ */
 .alp-footer{background:var(--first-color);color:var(--fourth-color);padding-top:50px}
@@ -140,8 +206,7 @@ nav ul li{display:block}
     flex-wrap:wrap!important;
     align-items:center!important;
     justify-content:center!important;
-    gap:8px;
-    padding:8px 14px!important;
+    
   }
 
   .navbar-brand{
@@ -165,17 +230,33 @@ nav ul li{display:block}
 .navbar-toggler-icon:checked{
     background-color: #eee;
 }
-  nav ul{
-    display:none!important;
-    flex-direction:column!important;
-    width:100%;
-    text-align:center;
-    margin-top:8px;
-    padding-top:6px;
-    border-top:1px solid rgba(16,42,70,.12);
-  }
-  nav ul.open{display:flex!important}
-  nav ul li{display:block!important;width:100%}
+  nav ul {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100%;
+    text-align: center;
+    margin-top: 8px;
+    border-top: 1px solid rgba(16,42,70,.12);
+
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    visibility: hidden;
+    transform: translateY(-15px);
+
+    transition: max-height .4s ease,
+                opacity .3s ease,
+                transform .4s ease,
+                padding .4s ease;
+}
+
+nav ul.open {
+    max-height: 350px;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    padding-top: 6px;
+}  nav ul li{display:block!important;width:100%}
   nav .nav-link{font-size:17px!important;padding:8px!important}
 
   .main{padding:145px 0 48px!important}
@@ -191,4 +272,102 @@ nav ul li{display:block}
   .alp-f-grid{grid-template-columns:1fr;gap:10px}
   .alp-f-grid.container{padding-bottom:20px;text-align:center}
   .alp-soc,.alp-contact p,.alp-links a{justify-content:center}
+}
+/* ============ صفحة المنح ============ */
+.scholarship-hero {
+  position: relative;
+  background: linear-gradient(225deg, #167B70 0%, #102A46 65%);
+  color: #FFFFFF;
+  padding: 140px 15px 130px;
+  margin-bottom: 50px;
+}
+
+.scholarship-hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 90px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath fill='%23F7F4EA' d='M0,45 C480,120 900,80 1440,0 L1440,100 L0,100 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+/* ============ صفحة المنح ============ */
+
+.dis {
+    display: none;
+}
+
+.dis.show {
+    display: block;
+}
+
+.arr {
+    transition: transform 0.3s ease;
+}
+
+.arr.rotated {
+    transform: rotate(90deg);
+}
+.available{
+  width: fit-content;
+  position: absolute;
+  left: 20px;
+  top: 10px;
+  border-radius: 20px;
+  padding: 5px 10px !important;
+  color: #fff;
+  font-size: 14px !important;
+}
+.alp-soc .tg:hover {
+    background: #0088cc;
+}
+
+.alp-soc .tt:hover {
+    background: #000;
+}
+
+.alp-soc i {
+    font-size: 26px;
+    color: rgba(247,244,234,.55);
+    transition: color .25s;
+}
+
+.alp-soc a:hover i {
+    color: #fff;
+}
+.alp-soc .yt:hover {
+    background: #FF0000;
+}
+
+.alp-soc .ig:hover {
+    background: #E4405F;
+}
+.join{
+  padding: 30px ;
+  position: relative;
+  margin-bottom: 20px;
+}
+.join::before{
+ content: "";
+position: absolute;
+height: 2px;
+width: 100%;
+top: 10px;
+right: 0;
+background-color: var(--first-color);
+
+}
+.join::after{
+ content: "";
+position: absolute;
+height: 1px;
+width: 100%;
+bottom: 10px;
+right: 0;
+background-color: var(--first-color);
+}
+.join a{
+  text-align: center;
+  display: block;
 }
